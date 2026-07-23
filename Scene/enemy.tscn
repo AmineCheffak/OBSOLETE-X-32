@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://c8vd4rkurxdd3"]
+
+[ext_resource type="Texture2D" uid="uid://0lsehim5luaw" path="res://assets/Charcter/ogre_run_anim_f0.png" id="1_l8kkj"]
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="1_wanym"]
+[ext_resource type="Texture2D" uid="uid://biocqsem06sun" path="res://assets/Charcter/ogre_run_anim_f1.png" id="2_fnu0q"]
+[ext_resource type="Texture2D" uid="uid://1oswk2rb0kw0" path="res://assets/Charcter/ogre_run_anim_f2.png" id="3_50art"]
+[ext_resource type="Texture2D" uid="uid://brpp8qpebqgp4" path="res://assets/Charcter/ogre_run_anim_f3.png" id="4_kpgu2"]
+[ext_resource type="FontFile" uid="uid://cnh7ouqjdcpl0" path="res://assets/PlaymegamesReguler-2OOee.ttf" id="6_jvtmr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lt51j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l8kkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fnu0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_50art")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kpgu2")
+}],
+"loop": true,
+"name": &"run",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccv4o"]
+size = Vector2(20, 11.1667)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t4umc"]
+radius = 8.0
+height = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lhfti"]
+size = Vector2(19, 12.8333)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xqvps"]
+line_spacing = 1.0
+font = ExtResource("6_jvtmr")
+shadow_color = Color(0, 0, 0, 0.964706)
+
+[node name="enemy" type="CharacterBody2D" groups=["Enemy"]]
+scale = Vector2(6, 6)
+script = ExtResource("1_wanym")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_lt51j")
+animation = &"run"
+frame = 1
+frame_progress = 0.745901
+flip_h = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-3.17891e-07, 9.41667)
+shape = SubResource("RectangleShape2D_ccv4o")
+debug_color = Color(0.756863, 0, 0.87451, 0.419608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 2.83333)
+shape = SubResource("CapsuleShape2D_t4umc")
+
+[node name="head" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="head"]
+position = Vector2(0.5, -2.58333)
+shape = SubResource("RectangleShape2D_lhfti")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -15.0
+offset_top = -23.0
+offset_right = 11.0
+offset_bottom = -6.0
+text = "200"
+label_settings = SubResource("LabelSettings_xqvps")
+justification_flags = 139
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="head" to="." method="_on_head_body_entered"]

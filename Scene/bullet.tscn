@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bot80dncfmat1"]
+
+[ext_resource type="Texture2D" uid="uid://bneipp6abrrvb" path="res://assets/Fire_Bullet_Pixel_16x16.png" id="1_htosv"]
+[ext_resource type="Texture2D" uid="uid://c5mlvl7t2lv0r" path="res://assets/glow.png" id="2_nd3w8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvg5m"]
+radius = 6.32456
+
+[node name="bullet" type="RigidBody2D" groups=["Bullets"]]
+
+[node name="fire" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("1_htosv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_uvg5m")
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(0.670588, 0.160784, 0, 0.788235)
+position = Vector2(1, 0)
+texture = ExtResource("2_nd3w8")

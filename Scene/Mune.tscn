@@ -1,0 +1,109 @@
+[gd_scene load_steps=7 format=3 uid="uid://1r2p0uunxbqe"]
+
+[ext_resource type="Script" path="res://Scripts/Mune.gd" id="1_xbn6w"]
+[ext_resource type="FontFile" uid="uid://cnh7ouqjdcpl0" path="res://assets/PlaymegamesReguler-2OOee.ttf" id="2_p0tma"]
+[ext_resource type="Texture2D" uid="uid://dufr50hljx7l5" path="res://assets/big_.png" id="3_8v5le"]
+[ext_resource type="Texture2D" uid="uid://c16gow0qy6ktn" path="res://assets/big_pressed.png" id="4_4p1kk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ioih1"]
+font = ExtResource("2_p0tma")
+font_size = 140
+
+[sub_resource type="LabelSettings" id="LabelSettings_ymvf7"]
+font = ExtResource("2_p0tma")
+font_size = 70
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xbn6w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.223529, 0.254902, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -378.0
+offset_top = 125.0
+offset_right = 378.0
+offset_bottom = 246.0
+grow_horizontal = 2
+text = "Last Outpost"
+label_settings = SubResource("LabelSettings_ioih1")
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 162
+
+[node name="play" type="TextureButton" parent="."]
+layout_mode = 2
+offset_left = 514.0
+offset_top = 352.0
+offset_right = 766.0
+offset_bottom = 468.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+keep_pressed_outside = true
+texture_normal = ExtResource("3_8v5le")
+texture_pressed = ExtResource("4_4p1kk")
+
+[node name="Label" type="Label" parent="play"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play
+"
+label_settings = SubResource("LabelSettings_ymvf7")
+
+[node name="Exit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 487.0
+offset_right = 766.0
+offset_bottom = 603.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+keep_pressed_outside = true
+texture_normal = ExtResource("3_8v5le")
+texture_pressed = ExtResource("4_4p1kk")
+
+[node name="Label" type="Label" parent="Exit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit
+"
+label_settings = SubResource("LabelSettings_ymvf7")
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
